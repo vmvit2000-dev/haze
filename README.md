@@ -36,7 +36,7 @@ A secure-connection client for Windows: it picks a working channel by itself, sw
 
 ## Progress
 
-The project started in December 2026. Every change has a detailed description: what was done and why. Highlights are in the [development log](docs/CHANGELOG.md).
+The project started in December 2026. Every change has a detailed description: what was done and why. The full day-by-day story is in the [development log](docs/CHANGELOG.md).
 
 | When | What |
 |---|---|
