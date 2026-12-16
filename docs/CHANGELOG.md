@@ -1,47 +1,49 @@
-# Журнал разработки
+# Development log
 
-219 изменений в ветке main за 13 дней. Каждое описано так, чтобы было понятно без кода: что сломалось или чего не хватало, почему и что сделано. Здесь — выдержки за последние дни.
+**English** · [Русский](CHANGELOG.ru.md)
 
-## 16 декабря 2026
+219 changes on the main branch in 13 days. Each one is described so that it makes sense without the code: what broke or was missing, why, and what was done. Below are highlights from the last few days.
 
-### Оформление «дымка» и выбор цвета
+## December 16, 2026
 
-Название Haze — «дымка», и окно теперь на это ссылается. За состоянием соединения медленно плывут три пласта дымки: без подключения почти стоят, при подключении движутся, а когда канал поднят — рассеиваются. В настройках к выбору темы (тёмная, светлая, как в Windows) добавлен выбор цвета: десять палитр и прежняя «Классика». Каждая карточка показывает палитру так, как будет выглядеть окно. Контраст текста на кнопках во всех палитрах проверяется при сборке. Если в Windows включено «без анимации», дымка неподвижна.
+### The "haze" look and a choice of colours
 
-### Обновления с общего сервера и переезд без новых сборок
+Haze means a light mist, and the window now hints at it. Behind the connection status three layers of haze drift slowly: almost still while disconnected, moving while connecting, and clearing once the channel is up. Next to the theme setting (dark, light, following Windows) there is now a colour choice: ten palettes and the previous "Classic". Each card shows the palette the way the window will look. Button text contrast is checked for every palette at build time. With "reduce motion" on in Windows the haze stands still.
 
-Все клиенты могут обновляться с одного сервера. Список его адресов подписан тем же ключом, что и выпуски, поэтому подменить его нельзя. Если сервер переедет, достаточно добавить новый адрес и выложить выпуск ещё раз: клиенты узнают адрес сами, новые сборки не нужны. Если сервер обновлений пропал совсем, клиент берёт обновление у сервера, к которому подключён.
+### Updates from a shared server, and moving it without new builds
 
-### Новое имя: Haze
+All clients can update from one server. The list of its addresses is signed with the same key as the releases, so it cannot be forged. If the server moves, it is enough to add the new address and publish the release again: clients learn the address by themselves, no new builds needed. If the update server disappears altogether, the client takes the update from the server it is connected to.
 
-Программа, её протокол и сервер теперь называются Haze. Переустанавливать ничего не нужно: обновление перенесёт настройки и подписки, старые ссылки открываются как прежде, сервер обновлений переходит на новое имя сам.
+### New name: Haze
 
-### Окно: иконки программ не показывались
+The app, its protocol and its server are now called Haze. Nothing needs reinstalling: the update carries over settings and subscriptions, old links open as before, and the update server switches to the new name by itself.
 
-Иконки приходят в окно как встроенные картинки, а правила безопасности окна пускали картинки только из самого приложения: вместо иконки была пустая рамка. Встроенные картинки разрешены; иконка показывается только после загрузки, иначе остаётся первая буква имени.
+### Window: app icons did not show
 
-### Окно: иконки программ и окно «Программы» для правил
+Icons reach the window as embedded images, but the window's security policy only allowed images from the app itself: an empty frame showed instead of the icon. Embedded images are now allowed; an icon is shown only once it has loaded, otherwise the first letter of the name stays.
 
-В панели правил каждая программа теперь одной строкой: иконка из Windows, имя и метка маршрута. Переключатели, пути и запомненные адреса переехали в отдельное окно поверх, вместе со списком запущенных программ и общим поиском по обоим спискам. Добавление не закрывает окно, можно выбрать несколько подряд.
+### Window: app icons and a "Programs" window for rules
 
-### Установщик: не заменять загруженный драйвер той же версии
+In the rules panel each app is now one line: its Windows icon, its name and a route label. Switches, paths and remembered addresses moved into a separate window on top, together with the list of running programs and one search across both lists. Adding an app no longer closes the window, so several can be picked in a row.
 
-Повторная установка поверх работающей версии останавливалась с ошибкой «отказано в доступе»: Windows держит сетевой драйвер загруженным. Файл больше не перезаписывается безусловно — только если вышла новая версия, и тогда при перезагрузке.
+### Installer: do not replace a loaded driver of the same version
 
-### Защита от утечек не включалась
+Reinstalling over a running version stopped with "access denied": Windows keeps the network driver loaded. The file is no longer overwritten unconditionally — only when a newer version comes out, and then at the next restart.
 
-Фильтр Windows принимает приоритет правила только от 0 до 15, а одно правило получило 16: весь набор отвергался, и окно честно писало «не включилась». Приоритеты сдвинуты в допустимый диапазон с тем же порядком; новый тест проверяет каждое правило.
+### Leak protection did not turn on
 
-## 15 декабря 2026
+The Windows filter accepts rule priorities only from 0 to 15, and one rule got 16: the whole set was rejected, and the window honestly said "did not turn on". Priorities were shifted into the allowed range in the same order; a new test checks every rule.
 
-### Утилита выпуска: служба раздачи без Docker не могла прочитать сертификат
+## December 15, 2026
 
-Папка с сертификатом на сервере закрыта для всех, кроме администратора, а служба работает от отдельного пользователя без прав и падала с «Permission denied». Сертификат теперь передаётся так же, как ключ: системный менеджер служб отдаёт его только этой службе.
+### Release tool: the update service without Docker could not read its certificate
 
-### Утилита выпуска: одно окно от подписи до серверов
+The certificate folder on the server is closed to everyone but the administrator, while the service runs as a separate user with no rights and failed with "Permission denied". The certificate is now handed over the same way as the key: the system service manager gives it to this service only.
 
-Администратор подписывает выпуск, выбирает серверы и выкладывает обновление из одного окна, с Docker на сервере и без него.
+### Release tool: one window from signing to servers
 
-### Обновление клиента из окна
+The administrator signs a release, picks the servers and publishes the update from one window, with or without Docker on the server.
 
-Клиент сам проверяет, есть ли новая версия, показывает, что в ней изменилось, скачивает установщик и проверяет его подпись перед запуском. Версию с ошибкой администратор может отозвать: клиенты её не поставят.
+### Client updates from the window
+
+The client checks for a new version by itself, shows what changed in it, downloads the installer and verifies its signature before running it. The administrator can withdraw a faulty version: clients will not install it.

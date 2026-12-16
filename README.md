@@ -1,72 +1,76 @@
 # Haze
 
-Клиент защищённых соединений для Windows: сам выбирает рабочий канал, переключается без разрывов и не выпускает трафик, пока канал не поднят. Плюс сервер, который ставится из окна программы в один шаг.
+**English** · [Русский](README.ru.md)
 
-**Windows 10 / 11 · Rust · в активной разработке · исходный код закрыт**
+A secure-connection client for Windows: it picks a working channel by itself, switches without dropping the connection and lets no traffic out until the channel is up. Plus a server that the app installs for you in one step.
 
-<p>
-  <img src="screenshots/main-dark.png" width="300" alt="Окно Haze: подключено, тёмная тема">
-  <img src="screenshots/main-light.png" width="300" alt="Окно Haze: подключено, светлая тема">
-</p>
-
-## Что умеет
-
-- **Сам выбирает канал.** Держит несколько способов связи с сервером одновременно, замеряет их и ведёт трафик по лучшему. Если канал замер, переключается за секунды и пишет в журнал почему.
-- **Свой протокол Haze.** Разработан в проекте: потоки, свой UDP для игр и звонков, бережное отношение к числу соединений.
-- **Защита от утечек.** Фильтр Windows не выпускает трафик наружу, пока канал не поднят, и не даёт DNS-запросам уйти мимо канала.
-- **Программы и сайты мимо канала.** Банк, игры, локальная сеть — по правилам. Программу выбирают из списка запущенных, с иконками и поиском.
-- **Свой сервер из окна.** Мастер ставит серверную часть по SSH на чистый VPS, в Docker или на хост, и обновляет её.
-- **Обновления с подписью.** Клиент проверяет подпись выпуска и скачивает обновление со своего же сервера. Если сервер обновлений переехал, клиенты узнают новый адрес сами.
-- **Оформление на выбор.** Тёмная, светлая или как в Windows, и десять цветовых палитр.
+**Windows 10 / 11 · Rust · in active development · closed source**
 
 <p>
-  <img src="screenshots/idle-dark.png" width="300" alt="Окно Haze: отключено, палитра «Сиреневая мгла»">
-  <img src="screenshots/colors.png" width="300" alt="Выбор цвета оформления">
+  <img src="screenshots/main-dark.png" width="300" alt="Haze window: connected, dark theme">
+  <img src="screenshots/main-light.png" width="300" alt="Haze window: connected, light theme">
 </p>
 
-## Как устроено
+*The app's interface is in Russian for now; the screenshots use example data.*
 
-| Ваш компьютер | Несколько каналов | Ваш сервер |
+## What it does
+
+- **Picks the channel itself.** Keeps several ways to reach the server open at once, measures them and sends traffic over the best one. If a channel stalls, it switches within seconds and logs why.
+- **Its own protocol, Haze.** Designed in the project: streams, its own UDP for games and calls, and care about the number of connections it opens.
+- **Leak protection.** A Windows filter lets no traffic out until the channel is up, and keeps DNS queries from slipping past it.
+- **Apps and sites outside the channel.** Banking, games, the local network — by rules. Apps are picked from the list of running programs, with icons and search.
+- **Your own server from the app.** A wizard installs the server side over SSH on a clean VPS, in Docker or on the host, and keeps it updated.
+- **Signed updates.** The client checks the release signature and downloads the update from your own server. If the update server moves, clients learn the new address by themselves.
+- **Your choice of look.** Dark, light or following Windows, and ten colour palettes.
+
+<p>
+  <img src="screenshots/idle-dark.png" width="300" alt="Haze window: disconnected, Lilac Haze palette">
+  <img src="screenshots/colors.png" width="300" alt="Choosing the colour palette">
+</p>
+
+## How it works
+
+| Your computer | Several channels | Your server |
 |---|---|---|
-| окно Haze и служба `hazectl`: выбор канала, правила, защита от утечек | Haze, Hysteria2, XHTTP, Shadowsocks — запасной всегда наготове | `haze-server`: пользователи, подписки, раздача обновлений |
+| the Haze window and the `hazectl` service: channel choice, rules, leak protection | Haze, Hysteria2, XHTTP, Shadowsocks — a spare one always ready | `haze-server`: users, subscriptions, update delivery |
 
-## Ход разработки
+## Progress
 
-Проект ведётся с декабря 2026 года. У каждого изменения подробное описание: что сделано и почему. Выдержки — в [журнале разработки](docs/CHANGELOG.md).
+The project started in December 2026. Every change has a detailed description: what was done and why. Highlights are in the [development log](docs/CHANGELOG.md).
 
-| Когда | Что |
+| When | What |
 |---|---|
-| 04.12 | Первый выпуск: ядро сервера, установщик, окно и значок в трее |
-| 05.12 | Собственный протокол, пять этапов за день; режим «Весь компьютер» |
-| 06–08.12 | Канал для всего компьютера, правила маршрутов, защита от утечек через фильтр Windows |
-| 09.12 | Haze-UDP для игр и звонков; безопасный вход на сервер для администратора |
-| 10–14.12 | Счётчик трафика, программы мимо канала запоминают свои адреса, разбор отчёта игрока |
-| 15.12 | Обновление клиента из окна с проверкой подписи; утилита выпуска версий для администратора |
-| 16.12 | Новое имя — Haze; оформление «дымка» с выбором цвета; правила программ с иконками |
+| Dec 4 | First release: server core, installer, window and tray icon |
+| Dec 5 | Own protocol, five stages in a day; "Whole computer" mode |
+| Dec 6–8 | Channel for the whole computer, routing rules, leak protection with the Windows filter |
+| Dec 9 | Haze-UDP for games and calls; secure admin sign-in to the server |
+| Dec 10–14 | Traffic counter, apps outside the channel remember their addresses, analysis of a player's report |
+| Dec 15 | Client updates from the window with signature checks; release tool for the administrator |
+| Dec 16 | New name — Haze; the "haze" look with a choice of colours; app rules with icons |
 
-## Что дальше
+## What's next
 
-- **Собственное ядро** — *в работе.* Весь сетевой тракт на своём коде на Rust, без сторонних движков. Первый шаг: свой протокол держит канал всего компьютера без посторонних программ. Техническое задание готово, версия 1.1.
-- **Приложение для телефона** — *в планах.* Тот же выбор канала, правила и подписки на смартфоне. Один аккаунт и одни настройки с компьютером.
-- **Локальный режим** — *в планах.* Помощь с сайтами, которые медленно или нестабильно открываются у провайдера, прямо на компьютере, без отдельного сервера.
+- **Own core** — *in progress.* The whole network path in our own Rust code, without third-party engines. First step: our protocol carries the whole computer's traffic with no outside programs. The technical specification is ready, version 1.1.
+- **Mobile app** — *planned.* The same channel choice, rules and subscriptions on a smartphone. One account and one set of settings with the computer.
+- **Local mode** — *planned.* Help with sites that open slowly or unreliably through your provider, right on the computer, with no separate server.
 
-## Код и сотрудничество
+## Code and collaboration
 
-Здесь открыто всё, кроме исходного кода: что программа умеет, как она устроена в общих чертах и как шла разработка, шаг за шагом. Код — главная ценность проекта, и от его деталей зависит, как долго программа остаётся рабочей, поэтому он не публикуется.
+Everything here is open except the source code: what the app does, how it is built in broad strokes and how development went, step by step. The code is the project's main asset, and how long the app keeps working depends on its details, so it is not published.
 
-Доступ к коду возможен для тех, кто готов к сотрудничеству:
+Access to the code is possible for those ready to work together:
 
-- совместная разработка или участие в команде;
-- инвестиции в развитие проекта;
-- лицензия на использование в вашем продукте;
-- другие предложения — обсуждаются.
+- joint development or joining the team;
+- investment in the project;
+- a licence to use it in your product;
+- other offers — open to discussion.
 
-Код показывается после договорённости о том, что каждая сторона получает взамен.
+The code is shown once both sides have agreed on what each of them gets.
 
-## Связаться
+## Contact
 
-Предложения о сотрудничестве и вопросы — в разделе [Обсуждения](../../discussions) или на почту **nero.dev007@gmail.com**.
+Offers and questions — in [Discussions](../../discussions) or by email at **nero.dev007@gmail.com**. Writing in English or Russian is fine.
 
 ---
 
-© 2026 nero.dev. Все права защищены: см. [LICENSE](LICENSE). Тексты и снимки этого репозитория нельзя использовать без письменного разрешения автора. Снимки сделаны на примерных данных.
+© 2026 nero.dev. All rights reserved: see [LICENSE](LICENSE). The texts and images in this repository may not be used without the author's written permission. Screenshots use example data.
